@@ -5,6 +5,7 @@ import { ProductService } from '../../services/product';
 import { Product } from '../../models/product';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../environments/environments';
 
 @Component({
   selector: 'app-product-detail',
@@ -45,6 +46,15 @@ export class ProductDetailComponent implements OnInit {
     this.router.navigate(['/']).then(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  }
+
+  getImageUrl(path: string): string {
+    // Eğer path zaten tam bir URL ise (ör. http… ile başlıyorsa) olduğu gibi döndür
+    if (/^https?:\/\//.test(path)) {
+      return path;
+    }
+    // Aksi halde backend’in apiUrl’ini başa ekleyin
+    return `${environment.apiUrl}${path}`;
   }
 
   private loadRelated() {

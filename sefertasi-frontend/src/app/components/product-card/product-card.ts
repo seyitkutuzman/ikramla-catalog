@@ -14,25 +14,22 @@ import { environment } from '../../../environments/environments';
 export class ProductCardComponent {
   @Input() product!: Product;
 
-  constructor() {}
+  constructor() { }
 
   formatPrice(price: number): string {
     return price.toFixed(2).replace('.', ',');
   }
-  getImageUrl(imageUrl: string): string {
-    if (!imageUrl) {
-      return '/assets/placeholder.jpg'; // Varsayılan resim
-    }
 
-    // Eğer tam URL ise direkt döndür
-    if (imageUrl.startsWith('http')) {
-      return imageUrl;
-    }
-
-    // Backend URL'ini ekle
-    const baseUrl = environment.apiUrl || 'http://localhost:5269';
-    return `${baseUrl}${imageUrl}`;
+  getImageUrl(path: string): string {
+  // Eğer path zaten tam bir URL ise (ör. http… ile başlıyorsa) olduğu gibi döndür
+  if (/^https?:\/\//.test(path)) {
+    return path;
   }
+  // Aksi halde backend’in apiUrl’ini başa ekleyin
+  return `${environment.apiUrl}${path}`;
+  }
+
+
 
   onImageError(event: any): void {
     event.target.src = '/assets/placeholder.jpg';

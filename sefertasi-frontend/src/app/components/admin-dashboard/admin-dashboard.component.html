@@ -1,249 +1,450 @@
 <!-- src/app/components/admin-dashboard/admin-dashboard.component.html -->
-<div class="admin-dashboard p-4">
-  <h1>Yönetim Paneli</h1>
+
+<div class="container py-4">
+
+  <!-- Başlık -->
+  <div class="mb-5 text-center">
+    <h1 class="fw-bold">Yönetim Paneli</h1>
+  </div>
 
   <!-- Ürün Formu -->
-  <form (ngSubmit)="onSubmit()" class="mb-5">
-    <div class="row g-3">
-      <div class="col-md-4">
-        <input type="text" class="form-control" placeholder="Ürün Adı" [(ngModel)]="model.name" name="name" required />
-      </div>
-      <div class="col-md-4">
-        <input type="text" class="form-control" placeholder="Açıklama" [(ngModel)]="model.description"
-          name="description" required />
-      </div>
-      <div class="col-md-2">
-        <input type="number" class="form-control" placeholder="Fiyat" [(ngModel)]="model.price" name="price" required />
-      </div>
-      <div class="col-md-2">
-        <input type="number" class="form-control" placeholder="İndirimli Fiyat" [(ngModel)]="model.discountedPrice"
-          name="discountedPrice" />
-      </div>
-      <div class="col-md-2">
-        <input type="number" class="form-control" placeholder="İndirim (%)" [(ngModel)]="model.discountPercentage"
-          name="discountPercentage" />
-      </div>
-
-      <div class="col-md-4 mb-3">
-        <label for="categorySelect" class="form-label">Kategori</label>
-        <select id="categorySelect" class="form-select" [(ngModel)]="model.category" name="category" required>
-          <option value="" disabled selected>-- Kategori Seçin --</option>
-          <option *ngFor="let cat of categories" [value]="cat.name">
-            {{ cat.name }}
-          </option>
-        </select>
-      </div>
-
-      <div class="col-12">
-        <label class="form-label">Resim Yükle</label>
-        <input type="file" class="form-control" (change)="onFileSelected($event)" />
-      </div>
-
-      <div class="col-12 d-flex align-items-center">
-        <input type="text" class="form-control me-2" placeholder="Etiket ekle" [(ngModel)]="tagInput" name="tagInput" />
-        <button type="button" class="btn btn-sm btn-secondary" (click)="addTag()">
-          Etiket Ekle
-        </button>
-      </div>
-
-      <div class="col-12">
-        <span *ngFor="let t of model.tags; let i = index" class="badge bg-info text-dark me-1">
-          {{ t }}
-          <i class="bi bi-x-circle" (click)="removeTag(i)" style="cursor:pointer">
-          </i>
-        </span>
-      </div>
-
-      <div class="col-12">
-        <button type="submit" class="btn btn-success">
-          {{ isEditMode ? 'Güncelle' : 'Ekle' }}
-        </button>
-      </div>
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">{{ isEditMode ? 'Ürün Güncelle' : 'Yeni Ürün Ekle' }}</h5>
     </div>
-  </form>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="form-floating">
+              <input
+                type="text"
+                id="inputName"
+                class="form-control"
+                placeholder="Ürün Adı"
+                [(ngModel)]="model.name"
+                name="name"
+                required
+              />
+              <label for="inputName">Ürün Adı</label>
+            </div>
+          </div>
 
-  <hr />
+          <div class="col-md-4">
+            <div class="form-floating">
+              <input
+                type="text"
+                id="inputDescription"
+                class="form-control"
+                placeholder="Açıklama"
+                [(ngModel)]="model.description"
+                name="description"
+                required
+              />
+              <label for="inputDescription">Açıklama</label>
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <div class="form-floating">
+              <input
+                type="number"
+                id="inputPrice"
+                class="form-control"
+                placeholder="Fiyat"
+                [(ngModel)]="model.price"
+                name="price"
+                required
+              />
+              <label for="inputPrice">Fiyat (TL)</label>
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <div class="form-floating">
+              <input
+                type="number"
+                id="inputDiscountedPrice"
+                class="form-control"
+                placeholder="İndirimli Fiyat"
+                [(ngModel)]="model.discountedPrice"
+                name="discountedPrice"
+              />
+              <label for="inputDiscountedPrice">İnd. Fiyat (TL)</label>
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <div class="form-floating">
+              <input
+                type="number"
+                id="inputDiscountPercentage"
+                class="form-control"
+                placeholder="İndirim (%)"
+                [(ngModel)]="model.discountPercentage"
+                name="discountPercentage"
+              />
+              <label for="inputDiscountPercentage">İndirim (%)</label>
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <div class="form-floating">
+              <select
+                id="categorySelect"
+                class="form-select"
+                [(ngModel)]="model.category"
+                name="category"
+                required
+              >
+                <option value="" disabled selected>-- Kategori Seçin --</option>
+                <option *ngFor="let cat of categories" [value]="cat.name">
+                  {{ cat.name }}
+                </option>
+              </select>
+              <label for="categorySelect">Kategori</label>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label mb-1">Ürün Resmi</label>
+            <input
+              type="file"
+              class="form-control"
+              (change)="onFileSelected($event)"
+            />
+          </div>
+
+          <div class="col-md-4 d-flex align-items-end">
+            <div class="w-100 input-group">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Etiket ekle"
+                [(ngModel)]="tagInput"
+                name="tagInput"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="addTag()"
+              >
+                Ekle
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="mb-3">
+              <span
+                *ngFor="let t of model.tags; let i = index"
+                class="badge bg-info text-dark me-2"
+              >
+                {{ t }}
+                <i
+                  class="bi bi-x-circle ms-1"
+                  style="cursor:pointer"
+                  (click)="removeTag(i)"
+                ></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="col-12 text-end">
+            <button type="submit" class="btn btn-success">
+              {{ isEditMode ? 'Güncelle' : 'Ekle' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Ürün Kartları -->
-  <div class="row gy-3">
-    <div *ngFor="let p of products" class="col-md-4">
-      <div class="card">
-        <img [src]="p.imageUrl" class="card-img-top" alt="{{ p.name }}" />
-        <div class="card-body">
+  <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    <div *ngFor="let p of products" class="col">
+      <div class="card h-100 shadow-sm">
+        <img
+          [src]="getImageUrl(p.imageUrl)" 
+          class="card-img-top"
+          alt="{{ p.name }}"
+          style="object-fit:cover; height:200px"
+        />
+        <div class="card-body d-flex flex-column">
           <h5 class="card-title">{{ p.name }}</h5>
-          <p class="card-text">{{ p.description }}</p>
-          <p class="fw-bold">{{ p.price }} TL</p>
-          <button class="btn btn-sm btn-primary me-2" (click)="editProduct(p)">
-            Düzenle
-          </button>
-          <button class="btn btn-sm btn-danger" (click)="deleteProduct(p.id!)">
-            Sil
-          </button>
+          <p class="card-text text-truncate">{{ p.description }}</p>
+          <p class="fw-bold mt-auto">{{ p.price }} TL</p>
+          <div class="mt-3">
+            <button
+              class="btn btn-sm btn-primary me-2"
+              (click)="editProduct(p)"
+            >
+              Düzenle
+            </button>
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="deleteProduct(p.id!)"
+            >
+              Sil
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<hr />
-
-<!-- Kategori Yönetimi -->
-<div class="admin-dashboard p-4">
-  <h3>Kategori Yönetimi</h3>
-
-  <div class="row g-2 mb-4">
-    <div class="col">
-      <input [(ngModel)]="newCategoryName" name="newCategoryName" class="form-control"
-        placeholder="Yeni kategori adı" />
+  <!-- Kategori Yönetimi -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-secondary text-white">
+      <h5 class="mb-0">Kategori Yönetimi</h5>
     </div>
-    <div class="col-auto">
-      <button class="btn btn-primary" (click)="createCategory()">
-        Ekle
-      </button>
+    <div class="card-body">
+      <div class="row g-2 mb-4">
+        <div class="col">
+          <input
+            [(ngModel)]="newCategoryName"
+            name="newCategoryName"
+            class="form-control"
+            placeholder="Yeni kategori adı"
+          />
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-primary" (click)="createCategory()">
+            Ekle
+          </button>
+        </div>
+      </div>
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Ad</th>
+            <th>Aktif</th>
+            <th>İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cat of categories">
+            <td>{{ cat.name }}</td>
+            <td>
+              <input
+                type="checkbox"
+                [checked]="cat.isActive"
+                (change)="toggleCategory(cat.id!)"
+              />
+            </td>
+            <td>
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteCategory(cat.id!)"
+              >
+                Sil
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Ad</th>
-        <th>Aktif</th>
-        <th>İşlemler</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let cat of categories">
-        <td>{{ cat.name }}</td>
-        <td>
-          <input type="checkbox" [checked]="cat.isActive" (change)="toggleCategory(cat.id!)" />
-        </td>
-        <td>
-          <button class="btn btn-sm btn-danger" (click)="deleteCategory(cat.id!)">
-            Sil
+  <!-- Hero Slayt Yönetimi -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-warning text-dark">
+      <h5 class="mb-0">Hero Slayt Yönetimi</h5>
+    </div>
+    <div class="card-body">
+      <form class="row g-3 mb-4 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label">Resim</label>
+          <input
+            type="file"
+            class="form-control"
+            (change)="onSlideFileSelected($event)"
+          />
+        </div>
+        <div class="col-md-3">
+          <div class="form-floating">
+            <input
+              type="text"
+              id="slideTitle"
+              class="form-control"
+              [(ngModel)]="slideTitle"
+              name="slideTitle"
+            />
+            <label for="slideTitle">Başlık</label>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-floating">
+            <input
+              type="text"
+              id="slideSubtitle"
+              class="form-control"
+              [(ngModel)]="slideSubtitle"
+              name="slideSubtitle"
+            />
+            <label for="slideSubtitle">Alt Başlık</label>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="form-floating">
+            <input
+              type="number"
+              id="slideOrder"
+              class="form-control"
+              [(ngModel)]="slideOrder"
+              name="slideOrder"
+            />
+            <label for="slideOrder">Order</label>
+          </div>
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-warning text-dark" (click)="createSlide()">
+            Slayt Ekle
           </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<hr />
-
-<!-- Hero Slayt Yönetimi -->
-<div class="admin-dashboard p-4">
-  <h3>Hero Slayt Yönetimi</h3>
-
-  <div class="hero-admin-form mb-4">
-    <div>
-      <label>Resim:</label>
-      <input type="file" class="form-control" (change)="onSlideFileSelected($event)" />
-    </div>
-    <div>
-      <label>Başlık:</label>
-      <input type="text" class="form-control" [(ngModel)]="slideTitle" name="slideTitle" />
-    </div>
-    <div>
-      <label>Alt Başlık:</label>
-      <input type="text" class="form-control" [(ngModel)]="slideSubtitle" name="slideSubtitle" />
-    </div>
-    <div>
-      <label>Order:</label>
-      <input type="number" class="form-control" [(ngModel)]="slideOrder" name="slideOrder" />
-    </div>
-    <button class="btn btn-primary" (click)="createSlide()">
-      Slayt Ekle
-    </button>
-  </div>
-
-  <table class="table table-striped">
-    <thead>
-      <tr>
-        <th>Önizleme</th>
-        <th>Başlık</th>
-        <th>Alt Başlık</th>
-        <th>Order</th>
-        <th>Sil</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let s of heroSlides">
-        <td>
-          <img [src]="getImageUrl(s.imageUrl)" height="50" alt="{{ s.title }}" />
-        </td>
-        <td>{{ s.title }}</td>
-        <td>{{ s.subtitle }}</td>
-        <td>{{ s.order }}</td>
-        <td>
-          <button class="btn btn-sm btn-danger" (click)="deleteSlide(s.id!)">
-            Sil
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="admin-dashboard p-4">
-  <h3>Blog Post Yönetimi</h3>
-  <div class="row g-3 align-items-end mb-4">
-    <div class="col-md-3">
-      <label class="form-label">Başlık</label>
-      <input type="text" class="form-control" [(ngModel)]="blogTitle" name="blogTitle" placeholder="Blog başlığı" />
-    </div>
-    <div class="col-md-4">
-      <label class="form-label">Özet</label>
-      <input type="text" class="form-control" [(ngModel)]="blogSummary" name="blogSummary" placeholder="Kısa özet" />
-    </div>
-    <div class="col-md-4 mb-3">
-      <label for="categorySelect" class="form-label">Kategori</label>
-      <select id="categorySelect" class="form-select" [(ngModel)]="blogCategory" name="category" required>
-        <option value="" disabled selected>-- Kategori Seçin --</option>
-        <option *ngFor="let cat of categories" [value]="cat.name">
-          {{ cat.name }}
-        </option>
-      </select>
-    </div>
-    <div class="col-md-5">
-      <label class="form-label">Resim Yükle</label>
-      <input type="file" class="form-control" (change)="onBlogFileSelected($event)" />
-    </div>
-    <!-- admin-dashboard.component.html -->
-    <div class="col-12">
-      <label class="form-label">İçerik</label>
-      <angular-editor [(ngModel)]="blogContent" [config]="editorConfig" name="blogContent">
-      </angular-editor>
-    </div>
-
-    <div class="col-12">
-      <button class="btn btn-primary" (click)="createBlogPost()">
-        Yeni Blog Post Oluştur
-      </button>
+        </div>
+      </form>
+      <table class="table table-striped mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Önizleme</th>
+            <th>Başlık</th>
+            <th>Alt Başlık</th>
+            <th>Order</th>
+            <th>Sil</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of heroSlides">
+            <td>
+              <img
+                [src]="getImageUrl(s.imageUrl)"
+                height="50"
+                alt="{{ s.title }}"
+              />
+            </td>
+            <td>{{ s.title }}</td>
+            <td>{{ s.subtitle }}</td>
+            <td>{{ s.order }}</td>
+            <td>
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteSlide(s.id!)"
+              >
+                Sil
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- Blog Post Listesi -->
-  <table class="table table-striped">
-    <thead>
-      <tr>
-        <th>Önizleme</th>
-        <th>Başlık</th>
-        <th>Oluşturulma</th>
-        <th>Sil</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let post of blogPosts">
-        <td>
-          <img [src]="getImageUrl(post.imageUrl)" height="50" alt="{{ post.title }}" />
-        </td>
-        <td>{{ post.title }}</td>
-        <td>{{ post.createdAt | date:'short' }}</td>
-        <td>
-          <button class="btn btn-sm btn-danger" (click)="deleteBlogPost(post.id!)">
-            Sil
+  <!-- Blog Post Yönetimi -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0">Blog Post Yönetimi</h5>
+    </div>
+    <div class="card-body">
+      <form class="row g-3 mb-4 align-items-end">
+        <div class="col-md-3">
+          <div class="form-floating">
+            <input
+              type="text"
+              id="blogTitle"
+              class="form-control"
+              [(ngModel)]="blogTitle"
+              name="blogTitle"
+              placeholder=" "
+            />
+            <label for="blogTitle">Başlık</label>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-floating">
+            <input
+              type="text"
+              id="blogSummary"
+              class="form-control"
+              [(ngModel)]="blogSummary"
+              name="blogSummary"
+              placeholder=" "
+            />
+            <label for="blogSummary">Özet</label>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="form-floating">
+            <select
+              id="blogCategory"
+              class="form-select"
+              [(ngModel)]="blogCategory"
+              name="category"
+              required
+            >
+              <option value="" disabled selected></option>
+              <option *ngFor="let cat of categories" [value]="cat.name">
+                {{ cat.name }}
+              </option>
+            </select>
+            <label for="blogCategory">Kategori</label>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label mb-1">Resim</label>
+          <input
+            type="file"
+            class="form-control"
+            (change)="onBlogFileSelected($event)"
+          />
+        </div>
+        <div class="col-12">
+          <label class="form-label mb-1">İçerik</label>
+          <angular-editor
+            [(ngModel)]="blogContent"
+            [config]="editorConfig"
+            name="blogContent"
+            style="min-height:200px"
+          ></angular-editor>
+        </div>
+        <div class="col-12 text-end">
+          <button class="btn btn-info text-white" (click)="createBlogPost()">
+            Yeni Oluştur
           </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        </div>
+      </form>
+
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Önizleme</th>
+            <th>Başlık</th>
+            <th>Oluşturulma</th>
+            <th>Sil</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let post of blogPosts">
+            <td>
+              <img
+                [src]="getImageUrl(post.imageUrl)"
+                height="50"
+                alt="{{ post.title }}"
+              />
+            </td>
+            <td>{{ post.title }}</td>
+            <td>{{ post.createdAt | date: 'short' }}</td>
+            <td>
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteBlogPost(post.id!)"
+              >
+                Sil
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
 </div>

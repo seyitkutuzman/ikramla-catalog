@@ -1,5 +1,6 @@
 // src/main.ts
 import 'zone.js';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import { bootstrapApplication }      from '@angular/platform-browser';
 import { importProvidersFrom }       from '@angular/core';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';

@@ -25,9 +25,22 @@
     <div *ngIf="!loading && filteredProducts.length > 0" class="row g-4">
       <div *ngFor="let p of filteredProducts" class="col-lg-3 col-md-4 col-sm-6">
         <div class="card product-card h-100">
-          <img [src]="p.imageUrl" class="card-img-top" alt="{{p.name}}">
+          <img [src]="getImageUrl(p.imageUrl)" class="card-img-top" alt="{{p.name}}">
           <div class="card-body d-flex flex-column">
             <h5 class="card-title">{{ p.name }}</h5>
+            <p class="card-text mb-2">
+              <ng-container *ngIf="p.discountPercentage; else noDiscount">
+                <span class="text-muted text-decoration-line-through">
+                  {{ p.price | number:'1.2-2' }} TL
+                </span>
+                <span class="text-danger ms-2">
+                  {{ p.discountedPrice | number:'1.2-2' }} TL
+                </span>
+              </ng-container>
+              <ng-template #noDiscount>
+                <span class="fw-bold">{{ p.price | number:'1.2-2' }} TL</span>
+              </ng-template>
+            </p>
             <p class="mt-auto">
               <a [routerLink]="['/product-detail', p.id]" class="btn btn-outline-primary btn-sm">
                 Detay
@@ -38,13 +51,15 @@
       </div>
     </div>
 
+
+
     <!-- Empty State -->
     <div *ngIf="!loading && filteredProducts.length === 0" class="text-center py-5">
       <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
       <p class="text-muted">
         {{ selectedCategory
-            ? 'Bu kategoride ürün bulunamadı.'
-            : 'Listelenecek ürün bulunamadı.'
+        ? 'Bu kategoride ürün bulunamadı.'
+        : 'Listelenecek ürün bulunamadı.'
         }}
       </p>
     </div>

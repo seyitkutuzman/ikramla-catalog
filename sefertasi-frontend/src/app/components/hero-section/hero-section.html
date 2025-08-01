@@ -6,7 +6,7 @@
     <div
       *ngFor="let slide of slides"
       class="hero-slide"
-      [ngStyle]="{ 'background-image': 'url(' + slide.imageUrl + ')' }"
+      [ngStyle]="{ 'background-image': 'url(' + getImageUrl(slide.imageUrl) + ')' }"
     >
       <div class="hero-overlay"></div>
       <div class="hero-content">

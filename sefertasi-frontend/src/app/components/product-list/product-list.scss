@@ -66,10 +66,39 @@
       max-width: 50%;
     }
   }
+
   @media (max-width: 576px) {
     .col-sm-6 {
       flex: 0 0 100%;
       max-width: 100%;
     }
+  }
+}
+
+.product-list-container .cards-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.product-list-container .cards-wrapper .card {
+  flex: 0 0 calc(25% - 1rem); // 4 kolona düşürür
+}
+
+@media (max-width: 992px) {
+  .product-list-container .cards-wrapper .card {
+    flex: 0 0 calc(33.333% - 1rem); // 3 kolona düşürür
+  }
+}
+
+@media (max-width: 768px) {
+  .product-list-container .cards-wrapper .card {
+    flex: 0 0 calc(50% - 1rem); // 2 kolona düşürür
+  }
+}
+
+@media (max-width: 576px) {
+  .product-list-container .cards-wrapper .card {
+    flex: 0 0 100%; // 1 kolona düşürür
   }
 }

@@ -1,24 +1,32 @@
+<!-- src/app/components/header/header.html -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
   <div class="container">
     <a class="navbar-brand" routerLink="/">
       <img src="/assets/logo.png" alt="Logo" class="logo-img">
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#mainNavbar" aria-controls="mainNavbar"
-            aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <!-- (Kategori linklerini buraya alabilirsin) -->
-      </ul>
-
       <ul class="navbar-nav ms-auto align-items-lg-center">
+        <!-- WhatsApp sadece büyük ekranda -->
         <li class="nav-item d-none d-lg-flex align-items-center me-4">
           <i class="fab fa-whatsapp fa-lg text-success me-2"></i>
-          <span class="small">WhatsApp Sipariş: +90 532 585 77 17</span>
+          <span class="small">WhatsApp: +90 532 585 77 17</span>
+        </li>
+        <!-- Hesabım her ekranda görünür -->
+        <li class="nav-item me-3">
+          <a class="nav-link d-flex align-items-center" routerLink="/login">
+            <i class="fas fa-user fa-lg me-2"></i>
+            <span class="small">Hesabım</span>
+          </a>
         </li>
       </ul>
     </div>

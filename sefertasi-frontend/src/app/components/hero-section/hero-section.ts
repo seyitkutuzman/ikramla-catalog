@@ -1,7 +1,8 @@
-import { Component, OnInit }    from '@angular/core';
-import { CommonModule }         from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { HeroService } from '../../services/HeroService';
 import { HeroSlide } from '../../models/HeroSlides.model';
+import { environment } from '../../../environments/environments';
 
 @Component({
   selector: 'app-hero-section',
@@ -14,13 +15,21 @@ export class HeroSectionComponent implements OnInit {
   slides: HeroSlide[] = [];
   currentSlide = 0;
 
-  constructor(private heroService: HeroService) {}
+  constructor(private heroService: HeroService) { }
 
   ngOnInit(): void {
     this.heroService.getSlides().subscribe(data => {
       this.slides = data;
       this.startSlideShow();
     });
+  }
+  getImageUrl(path: string): string {
+    // Eğer path zaten tam bir URL ise (ör. http… ile başlıyorsa) olduğu gibi döndür
+    if (/^https?:\/\//.test(path)) {
+      return path;
+    }
+    // Aksi halde backend’in apiUrl’ini başa ekleyin
+    return `${environment.apiUrl}${path}`;
   }
 
   startSlideShow(): void {

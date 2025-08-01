@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "module": "es2020",           // import.meta ve ESM kullandığımız için
+    "target": "es2020",
+    "moduleResolution": "node",
+    "esModuleInterop": true,      // express ‘export =’ uyumu için
+    "allowSyntheticDefaultImports": true,
+    "outDir": "dist/sefertasi-frontend/server"
+  },
+  "files": [
+    "src/main.server.ts"
+  ]
+}

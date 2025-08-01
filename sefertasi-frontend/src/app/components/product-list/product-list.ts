@@ -7,6 +7,7 @@ import { HeroSectionComponent } from '../hero-section/hero-section';
 import { CategoryFilterComponent } from '../category-filter/category-filter';
 import { Router, RouterModule } from '@angular/router';
 import { BlogListComponent } from '../BlogList/BlogList';
+import { environment } from '../../../environments/environments';
 
 @Component({
   selector: 'app-product-list',
@@ -43,10 +44,18 @@ export class ProductListComponent implements OnInit {
         this.loading = false;
       },
       error: err => {
-        console.error('Ürünler yüklenemedi:', err);
         this.loading = false;
       }
     });
+  }
+
+  getImageUrl(path: string): string {
+    // Eğer path zaten tam bir URL ise (ör. http… ile başlıyorsa) olduğu gibi döndür
+    if (/^https?:\/\//.test(path)) {
+      return path;
+    }
+    // Aksi halde backend’in apiUrl’ini başa ekleyin
+    return `${environment.apiUrl}${path}`;
   }
 
   onCategoryChange(category: string): void {

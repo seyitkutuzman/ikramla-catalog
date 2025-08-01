@@ -10,6 +10,7 @@ using System.Net;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
@@ -139,24 +140,20 @@ else
 
 app.UseStaticFiles();
 
-// 9) Global CORS & response headers
-// app.Use(async (context, next) =>
-// {
-//     context.Response.Headers["Access-Control-Allow-Origin"] = "*";
-//     context.Response.Headers["Access-Control-Allow-Methods"] = "GET,POST,PUT,DELETE,OPTIONS,PATCH";
-//     context.Response.Headers["Access-Control-Allow-Headers"] = "Content-Type,Authorization";
-//     context.Response.Headers["Access-Control-Expose-Headers"] = "*";
-//     context.Response.Headers["Access-Control-Max-Age"] = "86400";
 
-//     if (context.Request.Method == HttpMethods.Options)
-//     {
-//         context.Response.StatusCode = StatusCodes.Status200OK;
-//         await context.Response.WriteAsync("OK");
-//         return;
-//     }
+app.UseStaticFiles();
 
-//     await next();
-// });
+var uploadsPath = Path.Combine(app.Environment.WebRootPath, "uploads");
+if (!Directory.Exists(uploadsPath))
+{
+    Directory.CreateDirectory(uploadsPath);
+}
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath  = "/uploads"
+});
+
 
 app.UseRouting();
 app.UseCors("AllowAll");

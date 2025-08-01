@@ -69,18 +69,24 @@ public class ProductsController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> CreateProduct([FromForm] CreateProductDto dto)
     {
-        var webRoot = Path.Combine(_env.ContentRootPath, "wwwroot");
-        var uploadsFolder = Path.Combine(webRoot, "uploads");
+        // uploads klasörünü wwwroot altında oluştur
+        var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
         Directory.CreateDirectory(uploadsFolder);
 
         string? fileName = null;
         if (dto.ImageFile != null)
         {
+            // benzersiz dosya adı
             fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.ImageFile.FileName)}";
             var filePath = Path.Combine(uploadsFolder, fileName);
+
+            // dosyayı kaydet
             using var stream = System.IO.File.Create(filePath);
             await dto.ImageFile.CopyToAsync(stream);
         }
+
+        // API çağrısını yapan host+scheme (http/https) bilgisini al
+        var baseUrl = $"{Request.Scheme}://{Request.Host}";
 
         var product = new Product
         {
@@ -90,15 +96,23 @@ public class ProductsController : ControllerBase
             DiscountedPrice = dto.DiscountedPrice,
             DiscountPercentage = dto.DiscountPercentage,
             Category = dto.Category,
-            ImageUrl = fileName is null ? null! : $"/uploads/{fileName}",
+            ImageUrl = fileName is null
+                                  ? null!
+                                  : $"{baseUrl}/uploads/{fileName}",
             IsActive = dto.IsActive,
             CreatedAt = DateTime.UtcNow,
             Tags = dto.Tags?.ToList() ?? new List<string>()
         };
 
         await _productService.CreateAsync(product);
-        return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
+
+        return CreatedAtAction(
+            nameof(GetProduct),
+            new { id = product.Id },
+            product
+        );
     }
+
 
     [HttpPut("{id}")]
     [AllowAnonymous]

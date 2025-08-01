@@ -4,7 +4,7 @@
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let post of blogs">
       <div class="card blog-card h-100 mx-auto">
         <img
-          [src]="post.imageUrl"
+          [src]=getImageUrl(post.imageUrl)
           class="card-img-top"
           alt="{{ post.title }}"
         >

@@ -3,10 +3,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { BlogPost } from '../models/BlogPost';
+import { environment } from '../../environments/environments';
 
 @Injectable({ providedIn: 'root' })
 export class BlogService {
-  private apiUrl = '/api/blog';
+  private apiUrl = `${environment.apiUrl}/api/blog`;
 
   constructor(private http: HttpClient) {}
 

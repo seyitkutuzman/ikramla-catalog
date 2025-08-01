@@ -11,12 +11,13 @@ import { Product } from '../../models/product';
 import { Category } from '../../models/category';
 import { HeroSlide } from '../../models/HeroSlides.model';
 import { BlogPost } from '../../models/BlogPost';
+import { environment } from '../../../environments/environments';
 
 import { AngularEditorConfig, AngularEditorModule } from '@kolkov/angular-editor';
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, AngularEditorModule ],
+  imports: [CommonModule, FormsModule, AngularEditorModule],
   templateUrl: './admin-dashboard.component.html',
 })
 export class AdminDashboardComponent implements OnInit {
@@ -180,11 +181,15 @@ export class AdminDashboardComponent implements OnInit {
     this.model.tags.splice(i, 1);
   }
 
-  getImageUrl(imageUrl: string): string {
-    if (!imageUrl) return '/assets/placeholder.jpg';
-    if (imageUrl.startsWith('http')) return imageUrl;
-    return `http://localhost:5269${imageUrl}`;
+  getImageUrl(path: string): string {
+  // Eğer path zaten tam bir URL ise (ör. http… ile başlıyorsa) olduğu gibi döndür
+  if (/^https?:\/\//.test(path)) {
+    return path;
   }
+  // Aksi halde backend’in apiUrl’ini başa ekleyin
+  return `${environment.apiUrl}${path}`;
+  }
+
 
   onImageError(event: any): void {
     event.target.src = '/assets/placeholder.jpg';
